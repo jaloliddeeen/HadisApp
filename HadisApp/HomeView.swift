@@ -8,46 +8,9 @@
 import SwiftUI
 
 struct HomeView: View {
-    
-    @State private var searchText: String = ""
-    @State private var showFeaturedCard: Bool = true
+    @StateObject private var viewModel = HomeViewModel()
     @FocusState private var isSearchFocused: Bool
     @State private var showSideMenu: Bool = false
-    
-    let sampleHadis: [Hadis] = [
-        Hadis(id: 1,
-              text: "Abu Sa‘id Xudriy roziyallohu anhudan rivoyat qilinadi: «Nabiy sollallohu alayhi vasallam: «Yo‘llarda o‘tirishdan saqlaninglar!» dedilar. Shunda: «Boshqa ilojimiz yo‘q, chunki bu gaplashib o‘tiradigan joylarimizdir», deyishdi. U zot: «Agar o‘tirishdan boshqaga ko‘nmasangiz, u holda yo‘lning haqqini beringlar», dedilar. Ular: «Yo‘lning haqqi nima?» deyishdi. U zot: «Ko‘zni tiyish, ozor yetkazishdan tiyilish, salomga alik olish, ma’rufga buyurish va munkardan qaytarish», dedilar».",
-              tags: ["sahih", "imom_buxoriy"],
-              title: "Yo'lning haqqi",
-              arabicText: "عَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ رَضِيَ اللَّهُ عَنْهُ، عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: «إِيَّاكُمْ وَالْجُلُوسَ عَلَى الطُُّرُقَاتِ». فَقَالُوا: مَا لَنَا بُدٌّ، إِنَّمَا هِيَ مَجَالِسُنَا نَتَحَدَّثُ فِيهَا. قَالَ: «فَإِذَا أَبَيْتُمْ إِلاَّ الْمَجَالِسَ فَأَعْطُوا الطَّرِيقَ حَقَّهَا»، قَالُوا: وَمَا حَقُّ الطَّرِيقِ؟ قَالَ: «غَضُّ الْبَصَرِ، وَكَفُّ الأَذَى، وَرَدُّ السَّلاَمِ، وَالأَمْرُ بِالْمَعْرُوفِ، وَنَهْيٌ عَنِ الْمُنْكَرِ»",
-              narrator: "Imom Buxoriy rivoyati"),
-        Hadis(id: 2, text: "Kim bir ro‘zadorga iftorlik bersa, bu uning uchun bir qul ozod qilish va gunohlari uchu...", tags: ["sahih", "sunan_sohiblari"]),
-        Hadis(id: 3, text: "Kim Ramazonni Makkada topsa va uning ro‘zasini tutsa unga yuz ming Ramazonnin...", tags: ["sahih", "ibn_moja"]),
-        Hadis(id: 4, text: "Kim nard o‘ynasa, batahqiq, Allohga va Uning Rasuliga osiy bo‘libdi»", tags: ["sahih", "abu_muso_ash'ariy"]),
-        Hadis(id: 5, text: "Ziyofat uch kun. Undan keyingisi sadaqadir»", tags: ["sahih", "abu_hurayra"]),
-        Hadis(id: 6, text: "Ey Ali, uch narsani ortga surmagin. Namozni vaqti kirganda, janoza hozir...", tags: ["sahih", "imom_ahmad", "imom_termiziy"]),
-        Hadis(id: 7, text: "Yo‘llarda o‘tirishdan saqlaninglar!» dedilar. Shunda: «Boshqa ilojimiz yo‘q, chunki bu...", tags: ["sahih", "imom_buxoriy"]),
-        Hadis(id: 8, text: "Kim bir ro‘zadorga iftorlik bersa, bu uning uchun bir qul ozod qilish va gunohlari uchu...", tags: ["sahih", "sunan_sohiblari"]),
-        Hadis(id: 9, text: "Kim Ramazonni Makkada topsa va uning ro‘zasini tutsa unga yuz ming Ramazonnin...", tags: ["sahih", "ibn_moja"]),
-        Hadis(id: 10, text: "Kim nard o‘ynasa, batahqiq, Allohga va Uning Rasuliga osiy bo‘libdi»", tags: ["sahih", "abu_muso_ash'ariy"]),
-        Hadis(id: 11, text: "Ziyofat uch kun. Undan keyingisi sadaqadir»", tags: ["sahih", "abu_hurayra"]),
-        Hadis(id: 12, text: "Ey Ali, uch narsani ortga surmagin. Namozni vaqti kirganda, janoza hozir...", tags: ["sahih", "imom_ahmad", "imom_termiziy"]),
-        Hadis(id: 13, text: "Ey Ali, uch narsani ortga surmagin. Namozni vaqti kirganda, janoza hozir...", tags: ["sahih", "imom_ahmad", "imom_termiziy"]),
-        Hadis(id: 14, text: "Yo‘llarda o‘tirishdan saqlaninglar!» dedilar. Shunda: «Boshqa ilojimiz yo‘q, chunki bu...", tags: ["sahih", "imom_buxoriy"]),
-        Hadis(id: 15, text: "Kim bir ro‘zadorga iftorlik bersa, bu uning uchun bir qul ozod qilish va gunohlari uchu...", tags: ["sahih", "sunan_sohiblari"]),
-        Hadis(id: 16, text: "Kim Ramazonni Makkada topsa va uning ro‘zasini tutsa unga yuz ming Ramazonnin...", tags: ["sahih", "ibn_moja"]),
-        Hadis(id: 17, text: "Kim nard o‘ynasa, batahqiq, Allohga va Uning Rasuliga osiy bo‘libdi»", tags: ["sahih", "abu_muso_ash'ariy"]),
-        Hadis(id: 18, text: "Ziyofat uch kun. Undan keyingisi sadaqadir»", tags: ["sahih", "abu_hurayra"]),
-        Hadis(id: 19, text: "Ey Ali, uch narsani ortga surmagin. Namozni vaqti kirganda, janoza hozir...", tags: ["sahih", "imom_ahmad", "imom_termiziy"])
-    ]
-    
-    var filteredHadis: [Hadis] {
-        if searchText.isEmpty {
-            return sampleHadis
-        } else {
-            return sampleHadis.filter { $0.text.localizedCaseInsensitiveContains(searchText) }
-        }
-    }
     
     var body: some View {
         NavigationStack {
@@ -64,57 +27,23 @@ struct HomeView: View {
                             
                             searchBar
                             
-                            if showFeaturedCard && searchText.isEmpty {
-                                FeaturedHadisCard (
-                                    text: "«Amallar har dushanba, payshanba kunlari (Allohga) ko‘rsatiladi. Mening amalim ro‘zador bo‘lgan holimda ko‘rsatilishini...»",
-                                    onClose: {
-                                        withAnimation(.easeInOut(duration: 0.3)) {
-                                            showFeaturedCard = false
-                                        }
-                                    }
+                            if viewModel.shouldShowFeaturedCard {
+                                FeaturedHadisCard(
+                                    text: viewModel.featuredHadisText,
+                                    onClose: viewModel.dismissFeaturedCard
                                 )
                                 .transition(.opacity.combined(with: .scale))
                             }
+                            
                             Text("Hadislar")
                                 .font(.title)
                                 .fontWeight(.bold)
                                 .padding(.top, 4)
                             
-                            if filteredHadis.isEmpty {
-                                VStack(spacing: 12) {
-                                    Image(systemName: "magnifyingglass")
-                                        .font(.system(size: 40))
-                                        .foregroundColor(.gray.opacity(0.6))
-                                        .padding(12)
-                                    
-                                    Text("Hech narsa topilmadi")
-                                        .font(.headline)
-                                        .foregroundColor(.primary)
-                                        .padding(.bottom, -4)
-                                    
-                                    Text("“\(searchText)” bo‘yicha hech qanday natija topilmadi")
-                                        .font(.subheadline)
-                                        .foregroundColor(.gray)
-                                        .multilineTextAlignment(.center)
-                                }
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 40)
+                            if viewModel.filteredHadis.isEmpty {
+                                emptySearchView
                             } else {
-                                LazyVStack(alignment: .leading, spacing: 10) {
-                                    ForEach(filteredHadis.indices, id: \.self) { index in
-                                        let item = filteredHadis[index]
-                                        
-                                        NavigationLink(destination: HadisDetailsView(hadis: HadisDetailsFoundation(from: item))) {
-                                            HadisRowView(index: index + 1, hadis: item)
-                                        }
-                                        .buttonStyle(PlainButtonStyle())
-                                        
-                                        if index < filteredHadis.count - 1 {
-                                            Divider()
-                                                .padding(.leading, 46)
-                                        }
-                                    }
-                                }
+                                hadisListView
                             }
                         }
                         .padding(.horizontal)
@@ -122,7 +51,13 @@ struct HomeView: View {
                     }
                 }
                 .navigationBarHidden(true)
+                
                 SideMenuView(isShowing: $showSideMenu)
+            }
+        }
+        .task {
+            if viewModel.hadisList.isEmpty {
+                await viewModel.loadHadis()
             }
         }
     }
@@ -153,7 +88,6 @@ struct HomeView: View {
                     .font(.system(size: 24, weight: .regular))
                     .foregroundColor(.primary)
             }
-            
         }
     }
     
@@ -162,13 +96,13 @@ struct HomeView: View {
             Image(systemName: "magnifyingglass")
                 .foregroundColor(.gray)
             
-            TextField("Hadislarni izlash", text: $searchText)
+            TextField("Hadislarni izlash", text: $viewModel.searchText)
                 .focused($isSearchFocused)
                 .autocorrectionDisabled()
             
-            if !searchText.isEmpty {
+            if !viewModel.searchText.isEmpty {
                 Button(action: {
-                    searchText = ""
+                    viewModel.clearSearch()
                     isSearchFocused = false
                 }) {
                     Image(systemName: "xmark.circle.fill")
@@ -182,6 +116,43 @@ struct HomeView: View {
             RoundedRectangle(cornerRadius: 10)
                 .stroke(Color(.systemGray4), lineWidth: 1)
         )
+    }
+    
+    private var emptySearchView: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "magnifyingglass")
+                .font(.system(size: 40))
+                .foregroundColor(.gray.opacity(0.6))
+                .padding(12)
+            
+            Text("Hech narsa topilmadi")
+                .font(.headline)
+                .foregroundColor(.primary)
+                .padding(.bottom, -4)
+            
+            Text("“\(viewModel.searchText)” bo‘yicha hech qanday natija topilmadi")
+                .font(.subheadline)
+                .foregroundColor(.gray)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 40)
+    }
+    
+    private var hadisListView: some View {
+        LazyVStack(alignment: .leading, spacing: 10) {
+            ForEach(Array(viewModel.filteredHadis.enumerated()), id: \.element.id) { index, item in
+                NavigationLink(destination: HadisDetailsView(hadis: HadisDetailsFoundation(from: item))) {
+                    HadisRowView(index: index + 1, hadis: item)
+                }
+                .buttonStyle(PlainButtonStyle())
+                
+                if index < viewModel.filteredHadis.count - 1 {
+                    Divider()
+                        .padding(.leading, 46)
+                }
+            }
+        }
     }
 }
 
