@@ -7,8 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		488A984630E3BD82002CA648 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 488A984530E3BD82002CA648 /* HomeViewModel.swift */; };
+		488A984930E53904002CA648 /* HadisService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 488A984830E53904002CA648 /* HadisService.swift */; };
 		48FEDF533027E5C90017569D /* HadisAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48FEDF523027E5C90017569D /* HadisAppApp.swift */; };
-		48FEDF553027E5C90017569D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48FEDF543027E5C90017569D /* ContentView.swift */; };
 		48FEDF573027E5CB0017569D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 48FEDF563027E5CB0017569D /* Assets.xcassets */; };
 		48FEDF5A3027E5CB0017569D /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 48FEDF593027E5CB0017569D /* Preview Assets.xcassets */; };
 		48FEDF613027E5EA0017569D /* Hadis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48FEDF603027E5EA0017569D /* Hadis.swift */; };
@@ -24,9 +25,10 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		488A984530E3BD82002CA648 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		488A984830E53904002CA648 /* HadisService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HadisService.swift; sourceTree = "<group>"; };
 		48FEDF4F3027E5C90017569D /* HadisApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HadisApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		48FEDF523027E5C90017569D /* HadisAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HadisAppApp.swift; sourceTree = "<group>"; };
-		48FEDF543027E5C90017569D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		48FEDF563027E5CB0017569D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		48FEDF593027E5CB0017569D /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		48FEDF603027E5EA0017569D /* Hadis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hadis.swift; sourceTree = "<group>"; };
@@ -52,6 +54,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		488A984730E3BD88002CA648 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				488A984530E3BD82002CA648 /* HomeViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
 		48FEDF463027E5C90017569D = {
 			isa = PBXGroup;
 			children = (
@@ -72,13 +82,14 @@
 			isa = PBXGroup;
 			children = (
 				48FEDF523027E5C90017569D /* HadisAppApp.swift */,
-				48FEDF543027E5C90017569D /* ContentView.swift */,
 				48FEDF6A302913F10017569D /* HomeView.swift */,
+				488A984730E3BD88002CA648 /* ViewModels */,
 				48FEDF6E3029DD2C0017569D /* HadisDetailsView.swift */,
 				48FEDF703029F2130017569D /* HadisDetailsFoundation.swift */,
 				48FEDF6C3029CBD20017569D /* SplashScreenView.swift */,
 				48FEDF623027E6D00017569D /* HadisRowView.swift */,
 				48FEDF603027E5EA0017569D /* Hadis.swift */,
+				488A984830E53904002CA648 /* HadisService.swift */,
 				48FEDF78302A1E960017569D /* SideMenuView.swift */,
 				48FEDF74302A1B120017569D /* AppTheme.swift */,
 				48FEDF6630290DB70017569D /* FeaturedHadisCard.swift */,
@@ -125,7 +136,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1540;
-				LastUpgradeCheck = 1540;
+				LastUpgradeCheck = 2700;
 				TargetAttributes = {
 					48FEDF4E3027E5C90017569D = {
 						CreatedOnToolsVersion = 15.4;
@@ -167,6 +178,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				488A984930E53904002CA648 /* HadisService.swift in Sources */,
 				48FEDF6730290DB70017569D /* FeaturedHadisCard.swift in Sources */,
 				48FEDF6F3029DD2C0017569D /* HadisDetailsView.swift in Sources */,
 				48FEDF6B302913F10017569D /* HomeView.swift in Sources */,
@@ -174,7 +186,7 @@
 				48FEDF633027E6D00017569D /* HadisRowView.swift in Sources */,
 				48FEDF69302913420017569D /* ColorExtension.swift in Sources */,
 				48FEDF79302A1E960017569D /* SideMenuView.swift in Sources */,
-				48FEDF553027E5C90017569D /* ContentView.swift in Sources */,
+				488A984630E3BD82002CA648 /* HomeViewModel.swift in Sources */,
 				48FEDF713029F2130017569D /* HadisDetailsFoundation.swift in Sources */,
 				48FEDF75302A1B120017569D /* AppTheme.swift in Sources */,
 				48FEDF533027E5C90017569D /* HadisAppApp.swift in Sources */,
@@ -220,6 +232,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = L4ZKUL3QMS;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -243,6 +256,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -283,6 +297,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = L4ZKUL3QMS;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -299,6 +314,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -312,7 +328,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"HadisApp/Preview Content\"";
-				DEVELOPMENT_TEAM = L4ZKUL3QMS;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -341,7 +356,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"HadisApp/Preview Content\"";
-				DEVELOPMENT_TEAM = L4ZKUL3QMS;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
