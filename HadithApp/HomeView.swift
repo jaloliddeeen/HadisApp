@@ -64,7 +64,7 @@ struct HomeView: View {
                 }
                 .listStyle(.plain)
                 .refreshable {
-                    await viewModel.loadHadis()
+                    await viewModel.refreshHadis()
                 }
                 .searchable(text: $viewModel.searchText, prompt: "Search hadiths")
                 .navigationBarTitleDisplayMode(.inline)
@@ -100,10 +100,6 @@ struct HomeView: View {
                 SideMenuView(isShowing: $showSideMenu)
             }
         }
-        .refreshable {
-            await viewModel.refreshHadis()
-        }
-        
         .task {
             if viewModel.hadisList.isEmpty {
                 await viewModel.loadHadis()
