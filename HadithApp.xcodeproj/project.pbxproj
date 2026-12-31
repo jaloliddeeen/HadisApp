@@ -78,8 +78,8 @@
 			isa = PBXGroup;
 			children = (
 				48FEDF623027E6D00017569D /* HadithRowView.swift */,
-				48FEDF74302A1B120017569D /* AppTheme.swift */,
 				48FEDF6630290DB70017569D /* FeaturedHadithCard.swift */,
+				48FEDF74302A1B120017569D /* AppTheme.swift */,
 				48FEDF68302913420017569D /* ColorExtension.swift */,
 			);
 			path = Components;
