@@ -12,7 +12,7 @@ struct HadithRowView: View {
     let hadith: Hadith
     
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .center, spacing: 12) {
             Text("\(index)")
                 .font(.subheadline.weight(.semibold))
                 .monospacedDigit()
@@ -21,11 +21,6 @@ struct HadithRowView: View {
                 .background(.black.opacity(0.08), in: Circle())
             
             VStack(alignment: .leading, spacing: 6) {
-                Text("«\(hadith.text)»")
-                    .font(.body)
-                    .fontWeight(.medium)
-                    .foregroundColor(.primary)
-                    .lineLimit(2)
                 
                 if let narrator = hadith.narrator, !narrator.isEmpty {
                     Text(narrator)
@@ -33,6 +28,14 @@ struct HadithRowView: View {
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                 }
+                
+                Text("«\(hadith.text)»")
+                    .font(.body)
+                    .fontWeight(.medium)
+                    .foregroundColor(.primary)
+                    .lineLimit(2)
+                
+                
             }
         }
         .padding(.vertical, 8)

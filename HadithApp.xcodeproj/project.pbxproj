@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4870276230E67C04003114A0 /* HadithDetailsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4870276130E67C04003114A0 /* HadithDetailsViewModel.swift */; };
 		488A984630E3BD82002CA648 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 488A984530E3BD82002CA648 /* HomeViewModel.swift */; };
 		488A984930E53904002CA648 /* HadithService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 488A984830E53904002CA648 /* HadithService.swift */; };
 		488A984D30E549CC002CA648 /* Secrets.plist in Resources */ = {isa = PBXBuildFile; fileRef = 488A984C30E549CC002CA648 /* Secrets.plist */; };
@@ -26,6 +27,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		4870276130E67C04003114A0 /* HadithDetailsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HadithDetailsViewModel.swift; sourceTree = "<group>"; };
 		488A984530E3BD82002CA648 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
 		488A984830E53904002CA648 /* HadithService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HadithService.swift; sourceTree = "<group>"; };
 		488A984C30E549CC002CA648 /* Secrets.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Secrets.plist; sourceTree = "<group>"; };
@@ -60,6 +62,7 @@
 			isa = PBXGroup;
 			children = (
 				488A984530E3BD82002CA648 /* HomeViewModel.swift */,
+				4870276130E67C04003114A0 /* HadithDetailsViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -207,6 +210,7 @@
 				48FEDF69302913420017569D /* ColorExtension.swift in Sources */,
 				48FEDF79302A1E960017569D /* SideMenuView.swift in Sources */,
 				488A984630E3BD82002CA648 /* HomeViewModel.swift in Sources */,
+				4870276230E67C04003114A0 /* HadithDetailsViewModel.swift in Sources */,
 				48FEDF713029F2130017569D /* HadithDetailsFoundation.swift in Sources */,
 				48FEDF75302A1B120017569D /* AppTheme.swift in Sources */,
 				48FEDF533027E5C90017569D /* HadithApp.swift in Sources */,

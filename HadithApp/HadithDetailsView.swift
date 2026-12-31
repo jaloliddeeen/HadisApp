@@ -55,17 +55,21 @@ struct HadithDetailsView: View {
                             .padding(.vertical, 4)
                     }
                     
-                    Text(hadis.text)
-                        .font(.body)
-                        .foregroundColor(.primary)
-                        .lineSpacing(6)
-                    
-                    if let narrator = hadis.narrator {
-                        Text(narrator)
-                            .font(.system(size: 14, weight: .medium))
-                            .italic()
-                            .foregroundColor(.secondary)
+                    VStack(alignment: .leading, spacing: 8) {
+                        if let narrator = hadis.narrator {
+                            Text(narrator)
+                                .font(.system(size: 14, weight: .medium))
+                                .italic()
+                                .foregroundColor(.secondary)
+                        }
+                        
+                        Text(hadis.text)
+                            .font(.body)
+                            .foregroundColor(.primary)
+                            .lineSpacing(6)
                     }
+                    
+                    
                     Divider()
                         .padding(.vertical, 8)
                     
