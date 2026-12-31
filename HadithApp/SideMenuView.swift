@@ -33,7 +33,7 @@ struct SideMenuView: View {
                                 HStack(spacing: 12) {
                                     Image(systemName: "bookmark")
                                         .font(.system(size: 20))
-                                    Text("Saqlangan hadislar")
+                                    Text("Saved hadiths")
                                         .font(.system(size: 16, weight: .medium))
                                 }
                                 .foregroundColor(.primary)
@@ -43,7 +43,7 @@ struct SideMenuView: View {
                                 HStack(spacing: 12) {
                                     Image(systemName: "info.circle")
                                         .font(.system(size: 20))
-                                    Text("Ilova haqida")
+                                    Text("About the app")
                                         .font(.system(size: 16, weight: .medium))
                                 }
                                 .foregroundColor(.primary)
