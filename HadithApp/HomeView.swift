@@ -158,7 +158,7 @@ struct HomeView: View {
         LazyVStack(alignment: .leading, spacing: 10) {
             ForEach(Array(viewModel.filteredHadis.enumerated()), id: \.element.id) { index, item in
                 NavigationLink(destination: HadithDetailsView(hadis: HadithDetailsFoundation(from: item))) {
-                    HadithRowView(index: index + 1, hadis: item)
+                    HadithRowView(index: index + 1, hadith: item)
                 }
                 .buttonStyle(PlainButtonStyle())
                 .task {

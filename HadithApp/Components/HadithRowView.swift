@@ -9,31 +9,31 @@ import SwiftUI
 
 struct HadithRowView: View {
     let index: Int
-    let hadis: Hadith
+    let hadith: Hadith
     
     var body: some View {
-        HStack(alignment: .top, spacing: 14) {
-            
+        HStack(alignment: .top, spacing: 12) {
             Text("\(index)")
-                .font(.system(size: 14, weight: .semibold))
+                .font(.subheadline.weight(.semibold))
+                .monospacedDigit()
                 .foregroundColor(.green)
                 .frame(width: 32, height: 32)
-                .background(.green.opacity(0.1))
-                .clipShape(Circle())
+                .background(.green.opacity(0.12), in: Circle())
             
-            VStack(alignment: .leading, spacing: 8) {
-                
-                Text("«\(hadis.text)»")
+            VStack(alignment: .leading, spacing: 6) {
+                Text("«\(hadith.text)»")
                     .font(.body)
                     .fontWeight(.medium)
                     .foregroundColor(.primary)
                     .lineLimit(2)
                 
-                HStack(spacing: 8) {
-                    ForEach(hadis.tags, id: \.self) { tag in
-                        Text("#\(tag)")
-                            .font(.caption)
-                            .foregroundStyle(.gray)
+                if !hadith.tags.isEmpty {
+                    HStack(spacing: 8) {
+                        ForEach(hadith.tags, id: \.self) { tag in
+                            Text("#\(tag)")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 }
             }
@@ -43,12 +43,15 @@ struct HadithRowView: View {
 }
 
 #Preview {
-    HadithRowView(
-        index: 1,
-        hadis: Hadith(
-            id: 1,
-            text: "Yo‘llarda o‘tirishdan saqlaninglar!",
-            tags: ["sahih", "imom_buxoriy"]
+    List {
+        HadithRowView(
+            index: 1,
+            hadith: Hadith(
+                id: 1,
+                text: "Yo‘llarda o‘tirishdan saqlaninglar!",
+                tags: ["sahih", "imom_buxoriy"]
+            )
         )
-    )
+    }
+    .listStyle(.plain)
 }
