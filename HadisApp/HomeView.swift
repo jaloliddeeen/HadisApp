@@ -161,6 +161,9 @@ struct HomeView: View {
                     HadisRowView(index: index + 1, hadis: item)
                 }
                 .buttonStyle(PlainButtonStyle())
+                .task {
+                    await viewModel.loadMoreIfNeeded(currentItem: item)
+                }
                 
                 if index < viewModel.filteredHadis.count - 1 {
                     Divider()

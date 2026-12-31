@@ -65,6 +65,35 @@ final class HomeViewModel: ObservableObject {
         searchText = ""
     }
     
+    ///
+    
+    
+    @Published var isLoadingMore: Bool = false
+
+    func loadMoreIfNeeded(currentItem item: Hadith) async {
+        guard !isLoadingMore,
+              currentPage < lastPage,
+              item.id == hadisList.last?.id else {
+            return
+        }
+        
+        isLoadingMore = true
+        let nextPage = currentPage + 1
+        
+        do {
+            let result = try await service.fetchHadiths(page: nextPage)
+            hadisList.append(contentsOf: result.items)
+            currentPage = nextPage
+            lastPage = result.lastPage
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+        
+        isLoadingMore = false
+    }
+    
+    ///
+    
     private func loadSampleHadis() {
         hadisList = [
             Hadith(id: 1,
