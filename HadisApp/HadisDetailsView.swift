@@ -13,18 +13,18 @@ struct HadisDetailsView: View {
     
     let hadis: HadisDetailsFoundation
     
-    let relatedHadis: [Hadis] = [
-        Hadis(
+    let relatedHadis: [Hadith] = [
+        Hadith(
             id: 7,
             text: "Nabiy (sollallohu alayhi va sallam)ning orqa tomonlarida turgan sahobalarini ham...",
             tags: ["sahih", "imom_buxoriy", "imom_muslim"]
         ),
-        Hadis(
+        Hadith(
             id: 88,
             text: "Ey Ali, uch narsani ortga surmagin. Namozni vaqti kirganda, janoza hozir...",
             tags: ["sahih", "imom_ahmad", "imom_termiziy"]
         ),
-        Hadis(
+        Hadith(
             id: 211,
             text: "Kim tahoratini mukammal qilsa, so‘ngra ikki rakat namozni xushu va xuzu ila o‘qisa...",
             tags: ["sahih", "imom_ahmad"]

@@ -39,7 +39,7 @@ final class HadisService {
         book: String? = nil,
         status: String? = nil,
         searchEnglish: String? = nil
-    ) async throws -> (items: [Hadis], lastPage: Int) {
+    ) async throws -> (items: [Hadith], lastPage: Int) {
         var components = URLComponents(string: baseURL)
         var queryItems: [URLQueryItem] = [
             URLQueryItem(name: "apiKey", value: apiKey),

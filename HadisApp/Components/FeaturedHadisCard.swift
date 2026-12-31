@@ -71,7 +71,7 @@ struct FeaturedHadisCard: View {
 #Preview {
     HadisRowView(
         index: 1,
-        hadis: Hadis(
+        hadis: Hadith(
             id: 1,
             text: "Yo‘llarda o‘tirishdan saqlaninglar!",
             tags: ["sahih", "imom_buxoriy"]

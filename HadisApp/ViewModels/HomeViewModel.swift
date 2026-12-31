@@ -12,7 +12,7 @@ import Combine
 final class HomeViewModel: ObservableObject {
     @Published var searchText: String = ""
     @Published var showFeaturedCard: Bool = true
-    @Published private(set) var hadisList: [Hadis] = []
+    @Published private(set) var hadisList: [Hadith] = []
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?
     
@@ -26,7 +26,7 @@ final class HomeViewModel: ObservableObject {
         self.service = service
     }
     
-    var filteredHadis: [Hadis] {
+    var filteredHadis: [Hadith] {
         guard !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             return hadisList
         }
@@ -67,30 +67,30 @@ final class HomeViewModel: ObservableObject {
     
     private func loadSampleHadis() {
         hadisList = [
-            Hadis(id: 1,
+            Hadith(id: 1,
                   text: "Abu Sa‘id Xudriy roziyallohu anhudan rivoyat qilinadi: «Nabiy sollallohu alayhi vasallam: «Yo‘llarda o‘tirishdan saqlaninglar!» dedilar. Shunda: «Boshqa ilojimiz yo‘q, chunki bu gaplashib o‘tiradigan joylarimizdir», deyishdi. U zot: «Agar o‘tirishdan boshqaga ko‘nmasangiz, u holda yo‘lning haqqini beringlar», dedilar. Ular: «Yo‘lning haqqi nima?» deyishdi. U zot: «Ko‘zni tiyish, ozor yetkazishdan tiyilish, salomga alik olish, ma’rufga buyurish va munkardan qaytarish», dedilar».",
                   tags: ["sahih", "imom_buxoriy"],
                   title: "Yo'lning haqqi",
                   arabicText: "عَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ رَضِيَ اللَّهُ عَنْهُ، عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: «إِيَّاكُمْ وَالْجُلُوسَ عَلَى الطُُّرُقَاتِ». فَقَالُوا: مَا لَنَا بُدٌّ، إِنَّمَا هِيَ مَجَالِسُنَا نَتَحَدَّثُ فِيهَا. قَالَ: «فَإِذَا أَبَيْتُمْ إِلاَّ الْمَجَالِسَ فَأَعْطُوا الطَّرِيقَ حَقَّهَا»، قَالُوا: وَمَا حَقُّ الطَّرِيقِ؟ قَالَ: «غَضُّ الْبَصَرِ، وَكَفُّ الأَذَى، وَرَدُّ السَّلاَمِ، وَالأَمْرُ بِالْمَعْرُوفِ، وَنَهْيٌ عَنِ الْمُنْكَرِ»",
                   narrator: "Imom Buxoriy rivoyati"),
-            Hadis(id: 2, text: "Kim bir ro‘zadorga iftorlik bersa, bu uning uchun bir qul ozod qilish va gunohlari uchu...", tags: ["sahih", "sunan_sohiblari"]),
-            Hadis(id: 3, text: "Kim Ramazonni Makkada topsa va uning ro‘zasini tutsa unga yuz ming Ramazonnin...", tags: ["sahih", "ibn_moja"]),
-            Hadis(id: 4, text: "Kim nard o‘ynasa, batahqiq, Allohga va Uning Rasuliga osiy bo‘libdi»", tags: ["sahih", "abu_muso_ash'ariy"]),
-            Hadis(id: 5, text: "Ziyofat uch kun. Undan keyingisi sadaqadir»", tags: ["sahih", "abu_hurayra"]),
-            Hadis(id: 6, text: "Ey Ali, uch narsani ortga surmagin. Namozni vaqti kirganda, janoza hozir...", tags: ["sahih", "imom_ahmad", "imom_termiziy"]),
-            Hadis(id: 7, text: "Yo‘llarda o‘tirishdan saqlaninglar!» dedilar. Shunda: «Boshqa ilojimiz yo‘q, chunki bu...", tags: ["sahih", "imom_buxoriy"]),
-            Hadis(id: 8, text: "Kim bir ro‘zadorga iftorlik bersa, bu uning uchun bir qul ozod qilish va gunohlari uchu...", tags: ["sahih", "sunan_sohiblari"]),
-            Hadis(id: 9, text: "Kim Ramazonni Makkada topsa va uning ro‘zasini tutsa unga yuz ming Ramazonnin...", tags: ["sahih", "ibn_moja"]),
-            Hadis(id: 10, text: "Kim nard o‘ynasa, batahqiq, Allohga va Uning Rasuliga osiy bo‘libdi»", tags: ["sahih", "abu_muso_ash'ariy"]),
-            Hadis(id: 11, text: "Ziyofat uch kun. Undan keyingisi sadaqadir»", tags: ["sahih", "abu_hurayra"]),
-            Hadis(id: 12, text: "Ey Ali, uch narsani ortga surmagin. Namozni vaqti kirganda, janoza hozir...", tags: ["sahih", "imom_ahmad", "imom_termiziy"]),
-            Hadis(id: 13, text: "Ey Ali, uch narsani ortga surmagin. Namozni vaqti kirganda, janoza hozir...", tags: ["sahih", "imom_ahmad", "imom_termiziy"]),
-            Hadis(id: 14, text: "Yo‘llarda o‘tirishdan saqlaninglar!» dedilar. Shunda: «Boshqa ilojimiz yo‘q, chunki bu...", tags: ["sahih", "imom_buxoriy"]),
-            Hadis(id: 15, text: "Kim bir ro‘zadorga iftorlik bersa, bu uning uchun bir qul ozod qilish va gunohlari uchu...", tags: ["sahih", "sunan_sohiblari"]),
-            Hadis(id: 16, text: "Kim Ramazonni Makkada topsa va uning ro‘zasini tutsa unga yuz ming Ramazonnin...", tags: ["sahih", "ibn_moja"]),
-            Hadis(id: 17, text: "Kim nard o‘ynasa, batahqiq, Allohga va Uning Rasuliga osiy bo‘libdi»", tags: ["sahih", "abu_muso_ash'ariy"]),
-            Hadis(id: 18, text: "Ziyofat uch kun. Undan keyingisi sadaqadir»", tags: ["sahih", "abu_hurayra"]),
-            Hadis(id: 19, text: "Ey Ali, uch narsani ortga surmagin. Namozni vaqti kirganda, janoza hozir...", tags: ["sahih", "imom_ahmad", "imom_termiziy"])
+            Hadith(id: 2, text: "Kim bir ro‘zadorga iftorlik bersa, bu uning uchun bir qul ozod qilish va gunohlari uchu...", tags: ["sahih", "sunan_sohiblari"]),
+            Hadith(id: 3, text: "Kim Ramazonni Makkada topsa va uning ro‘zasini tutsa unga yuz ming Ramazonnin...", tags: ["sahih", "ibn_moja"]),
+            Hadith(id: 4, text: "Kim nard o‘ynasa, batahqiq, Allohga va Uning Rasuliga osiy bo‘libdi»", tags: ["sahih", "abu_muso_ash'ariy"]),
+            Hadith(id: 5, text: "Ziyofat uch kun. Undan keyingisi sadaqadir»", tags: ["sahih", "abu_hurayra"]),
+            Hadith(id: 6, text: "Ey Ali, uch narsani ortga surmagin. Namozni vaqti kirganda, janoza hozir...", tags: ["sahih", "imom_ahmad", "imom_termiziy"]),
+            Hadith(id: 7, text: "Yo‘llarda o‘tirishdan saqlaninglar!» dedilar. Shunda: «Boshqa ilojimiz yo‘q, chunki bu...", tags: ["sahih", "imom_buxoriy"]),
+            Hadith(id: 8, text: "Kim bir ro‘zadorga iftorlik bersa, bu uning uchun bir qul ozod qilish va gunohlari uchu...", tags: ["sahih", "sunan_sohiblari"]),
+            Hadith(id: 9, text: "Kim Ramazonni Makkada topsa va uning ro‘zasini tutsa unga yuz ming Ramazonnin...", tags: ["sahih", "ibn_moja"]),
+            Hadith(id: 10, text: "Kim nard o‘ynasa, batahqiq, Allohga va Uning Rasuliga osiy bo‘libdi»", tags: ["sahih", "abu_muso_ash'ariy"]),
+            Hadith(id: 11, text: "Ziyofat uch kun. Undan keyingisi sadaqadir»", tags: ["sahih", "abu_hurayra"]),
+            Hadith(id: 12, text: "Ey Ali, uch narsani ortga surmagin. Namozni vaqti kirganda, janoza hozir...", tags: ["sahih", "imom_ahmad", "imom_termiziy"]),
+            Hadith(id: 13, text: "Ey Ali, uch narsani ortga surmagin. Namozni vaqti kirganda, janoza hozir...", tags: ["sahih", "imom_ahmad", "imom_termiziy"]),
+            Hadith(id: 14, text: "Yo‘llarda o‘tirishdan saqlaninglar!» dedilar. Shunda: «Boshqa ilojimiz yo‘q, chunki bu...", tags: ["sahih", "imom_buxoriy"]),
+            Hadith(id: 15, text: "Kim bir ro‘zadorga iftorlik bersa, bu uning uchun bir qul ozod qilish va gunohlari uchu...", tags: ["sahih", "sunan_sohiblari"]),
+            Hadith(id: 16, text: "Kim Ramazonni Makkada topsa va uning ro‘zasini tutsa unga yuz ming Ramazonnin...", tags: ["sahih", "ibn_moja"]),
+            Hadith(id: 17, text: "Kim nard o‘ynasa, batahqiq, Allohga va Uning Rasuliga osiy bo‘libdi»", tags: ["sahih", "abu_muso_ash'ariy"]),
+            Hadith(id: 18, text: "Ziyofat uch kun. Undan keyingisi sadaqadir»", tags: ["sahih", "abu_hurayra"]),
+            Hadith(id: 19, text: "Ey Ali, uch narsani ortga surmagin. Namozni vaqti kirganda, janoza hozir...", tags: ["sahih", "imom_ahmad", "imom_termiziy"])
         ]
     }
 }

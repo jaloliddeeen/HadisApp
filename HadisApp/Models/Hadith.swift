@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Hadis: Identifiable, Codable {
+struct Hadith: Identifiable, Codable {
     let id: Int
     let text: String
     let tags: [String]
@@ -50,7 +50,7 @@ struct HadithDTO: Codable {
     let bookSlug: String?
     let status: String?
     
-    func toHadis() -> Hadis {
+    func toHadis() -> Hadith {
         var tags: [String] = []
         if let status = status, !status.isEmpty {
             tags.append(status.lowercased())
@@ -59,7 +59,7 @@ struct HadithDTO: Codable {
             tags.append(bookSlug)
         }
         
-        return Hadis(
+        return Hadith(
             id: id,
             text: hadithEnglish ?? hadithArabic ?? "",
             tags: tags,

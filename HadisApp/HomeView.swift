@@ -40,7 +40,22 @@ struct HomeView: View {
                                 .fontWeight(.bold)
                                 .padding(.top, 4)
                             
-                            if viewModel.filteredHadis.isEmpty {
+                            if viewModel.isLoading {
+                                ProgressView("Yuklanmoqda...")
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 40)
+                            } else if let error = viewModel.errorMessage {
+                                VStack(spacing: 12) {
+                                    Text(error)
+                                        .foregroundColor(.red)
+                                        .multilineTextAlignment(.center)
+                                    Button("Qayta urinish") {
+                                        Task { await viewModel.loadHadis() }
+                                    }
+                                }
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 40)
+                            } else if viewModel.filteredHadis.isEmpty {
                                 emptySearchView
                             } else {
                                 hadisListView

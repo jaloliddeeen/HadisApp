@@ -13,7 +13,7 @@
 		48FEDF533027E5C90017569D /* HadisAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48FEDF523027E5C90017569D /* HadisAppApp.swift */; };
 		48FEDF573027E5CB0017569D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 48FEDF563027E5CB0017569D /* Assets.xcassets */; };
 		48FEDF5A3027E5CB0017569D /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 48FEDF593027E5CB0017569D /* Preview Assets.xcassets */; };
-		48FEDF613027E5EA0017569D /* Hadis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48FEDF603027E5EA0017569D /* Hadis.swift */; };
+		48FEDF613027E5EA0017569D /* Hadith.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48FEDF603027E5EA0017569D /* Hadith.swift */; };
 		48FEDF633027E6D00017569D /* HadisRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48FEDF623027E6D00017569D /* HadisRowView.swift */; };
 		48FEDF6730290DB70017569D /* FeaturedHadisCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48FEDF6630290DB70017569D /* FeaturedHadisCard.swift */; };
 		48FEDF69302913420017569D /* ColorExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48FEDF68302913420017569D /* ColorExtension.swift */; };
@@ -33,7 +33,7 @@
 		48FEDF523027E5C90017569D /* HadisAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HadisAppApp.swift; sourceTree = "<group>"; };
 		48FEDF563027E5CB0017569D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		48FEDF593027E5CB0017569D /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		48FEDF603027E5EA0017569D /* Hadis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hadis.swift; sourceTree = "<group>"; };
+		48FEDF603027E5EA0017569D /* Hadith.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hadith.swift; sourceTree = "<group>"; };
 		48FEDF623027E6D00017569D /* HadisRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HadisRowView.swift; sourceTree = "<group>"; };
 		48FEDF6630290DB70017569D /* FeaturedHadisCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeaturedHadisCard.swift; sourceTree = "<group>"; };
 		48FEDF68302913420017569D /* ColorExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorExtension.swift; sourceTree = "<group>"; };
@@ -67,7 +67,7 @@
 		488A984A30E5495B002CA648 /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				48FEDF603027E5EA0017569D /* Hadis.swift */,
+				48FEDF603027E5EA0017569D /* Hadith.swift */,
 				48FEDF703029F2130017569D /* HadisDetailsFoundation.swift */,
 				488A984830E53904002CA648 /* HadisService.swift */,
 			);
@@ -202,7 +202,7 @@
 				48FEDF6730290DB70017569D /* FeaturedHadisCard.swift in Sources */,
 				48FEDF6F3029DD2C0017569D /* HadisDetailsView.swift in Sources */,
 				48FEDF6B302913F10017569D /* HomeView.swift in Sources */,
-				48FEDF613027E5EA0017569D /* Hadis.swift in Sources */,
+				48FEDF613027E5EA0017569D /* Hadith.swift in Sources */,
 				48FEDF633027E6D00017569D /* HadisRowView.swift in Sources */,
 				48FEDF69302913420017569D /* ColorExtension.swift in Sources */,
 				48FEDF79302A1E960017569D /* SideMenuView.swift in Sources */,

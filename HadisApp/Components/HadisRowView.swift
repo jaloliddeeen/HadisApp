@@ -9,7 +9,7 @@ import SwiftUI
 
 struct HadisRowView: View {
     let index: Int
-    let hadis: Hadis
+    let hadis: Hadith
     
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
@@ -45,7 +45,7 @@ struct HadisRowView: View {
 #Preview {
     HadisRowView(
         index: 1,
-        hadis: Hadis(
+        hadis: Hadith(
             id: 1,
             text: "Yo‘llarda o‘tirishdan saqlaninglar!",
             tags: ["sahih", "imom_buxoriy"]

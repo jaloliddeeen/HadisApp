@@ -28,7 +28,7 @@ struct HadisDetailsFoundation: Identifiable {
         self.narrator = narrator
     }
 
-    init(from hadis: Hadis) {
+    init(from hadis: Hadith) {
         self.id = hadis.id
         self.text = hadis.text
         self.title = hadis.title
