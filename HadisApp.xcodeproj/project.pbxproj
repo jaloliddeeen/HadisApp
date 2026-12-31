@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		488A984630E3BD82002CA648 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 488A984530E3BD82002CA648 /* HomeViewModel.swift */; };
 		488A984930E53904002CA648 /* HadisService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 488A984830E53904002CA648 /* HadisService.swift */; };
+		488A984D30E549CC002CA648 /* Secrets.plist in Resources */ = {isa = PBXBuildFile; fileRef = 488A984C30E549CC002CA648 /* Secrets.plist */; };
 		48FEDF533027E5C90017569D /* HadisAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48FEDF523027E5C90017569D /* HadisAppApp.swift */; };
 		48FEDF573027E5CB0017569D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 48FEDF563027E5CB0017569D /* Assets.xcassets */; };
 		48FEDF5A3027E5CB0017569D /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 48FEDF593027E5CB0017569D /* Preview Assets.xcassets */; };
@@ -27,6 +28,7 @@
 /* Begin PBXFileReference section */
 		488A984530E3BD82002CA648 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
 		488A984830E53904002CA648 /* HadisService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HadisService.swift; sourceTree = "<group>"; };
+		488A984C30E549CC002CA648 /* Secrets.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Secrets.plist; sourceTree = "<group>"; };
 		48FEDF4F3027E5C90017569D /* HadisApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HadisApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		48FEDF523027E5C90017569D /* HadisAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HadisAppApp.swift; sourceTree = "<group>"; };
 		48FEDF563027E5CB0017569D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -62,6 +64,27 @@
 			path = ViewModels;
 			sourceTree = "<group>";
 		};
+		488A984A30E5495B002CA648 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				48FEDF603027E5EA0017569D /* Hadis.swift */,
+				48FEDF703029F2130017569D /* HadisDetailsFoundation.swift */,
+				488A984830E53904002CA648 /* HadisService.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		488A984B30E5497A002CA648 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				48FEDF623027E6D00017569D /* HadisRowView.swift */,
+				48FEDF74302A1B120017569D /* AppTheme.swift */,
+				48FEDF6630290DB70017569D /* FeaturedHadisCard.swift */,
+				48FEDF68302913420017569D /* ColorExtension.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
 		48FEDF463027E5C90017569D = {
 			isa = PBXGroup;
 			children = (
@@ -81,19 +104,15 @@
 		48FEDF513027E5C90017569D /* HadisApp */ = {
 			isa = PBXGroup;
 			children = (
+				488A984C30E549CC002CA648 /* Secrets.plist */,
 				48FEDF523027E5C90017569D /* HadisAppApp.swift */,
-				48FEDF6A302913F10017569D /* HomeView.swift */,
+				488A984B30E5497A002CA648 /* Components */,
+				488A984A30E5495B002CA648 /* Models */,
 				488A984730E3BD88002CA648 /* ViewModels */,
+				48FEDF6A302913F10017569D /* HomeView.swift */,
 				48FEDF6E3029DD2C0017569D /* HadisDetailsView.swift */,
-				48FEDF703029F2130017569D /* HadisDetailsFoundation.swift */,
 				48FEDF6C3029CBD20017569D /* SplashScreenView.swift */,
-				48FEDF623027E6D00017569D /* HadisRowView.swift */,
-				48FEDF603027E5EA0017569D /* Hadis.swift */,
-				488A984830E53904002CA648 /* HadisService.swift */,
 				48FEDF78302A1E960017569D /* SideMenuView.swift */,
-				48FEDF74302A1B120017569D /* AppTheme.swift */,
-				48FEDF6630290DB70017569D /* FeaturedHadisCard.swift */,
-				48FEDF68302913420017569D /* ColorExtension.swift */,
 				48FEDF563027E5CB0017569D /* Assets.xcassets */,
 				48FEDF583027E5CB0017569D /* Preview Content */,
 			);
@@ -167,6 +186,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				48FEDF5A3027E5CB0017569D /* Preview Assets.xcassets in Resources */,
+				488A984D30E549CC002CA648 /* Secrets.plist in Resources */,
 				48FEDF573027E5CB0017569D /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

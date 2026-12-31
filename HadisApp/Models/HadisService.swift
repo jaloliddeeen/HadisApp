@@ -24,8 +24,15 @@ enum NetworkError: LocalizedError {
 final class HadisService {
     private let baseURL = "https://hadithapi.com/api/hadiths"
     
-    private let apiKey = "https://hadithapi.com/api/hadiths/?apiKey=$2y$10$xy0LW2h0j8z73xcdifajutFPOJjSzPwS10eVMYk4QXodgX3edG"
-    
+    private var apiKey: String {
+        guard let url = Bundle.main.url(forResource: "Secrets", withExtension: "plist"),
+              let dict = NSDictionary(contentsOf: url) as? [String: Any],
+              let key = dict["HADIS_API_KEY"] as? String,
+              !key.isEmpty else {
+            fatalError("Missing Secrets.plist or HADIS_API_KEY")
+        }
+        return key
+    }
     func fetchHadiths(
         page: Int = 1,
         paginate: Int = 25,
