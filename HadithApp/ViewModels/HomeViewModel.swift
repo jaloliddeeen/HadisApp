@@ -16,6 +16,8 @@ final class HomeViewModel: ObservableObject {
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?
     
+    @Published private(set) var dailyHadith: Hadith?
+    
     private let service: HadithService
     private var currentPage = 1
     private var lastPage = 1
@@ -25,11 +27,13 @@ final class HomeViewModel: ObservableObject {
     private var cachedPage = 1
     private var cachedLastPage = 1
     
-    @Published private(set) var featuredHadithText: String = "«Amallar har dushanba, payshanba kunlari (Allohga) ko‘rsatiladi. Mening amalim ro‘zador bo‘lgan holimda ko‘rsatilishini...»"
+    var featuredHadithText: String {
+        dailyHadith?.text ?? "«Amallar har dushanba, payshanba kunlari (Allohga) ko‘rsatiladi. Mening amalim ro‘zador bo‘lgan holimda ko‘rsatilishini...»"
+    }
     
     private let dismissedDateKey = "featured_card_dismissed_date"
     private let dailyHadithDateKey = "daily_hadith_date"
-    private let dailyHadithTextKey = "daily_hadith_text"
+    private let dailyHadithDataKey = "daily_hadith_data"
     
     init(service: HadithService = HadithService()) {
         self.service = service
@@ -112,23 +116,25 @@ final class HomeViewModel: ObservableObject {
         showFeaturedCard = (dismissedDate != todayString)
         
         if defaults.string(forKey: dailyHadithDateKey) == todayString,
-           let savedText = defaults.string(forKey: dailyHadithTextKey) {
-            featuredHadithText = savedText
+           let data = defaults.data(forKey: dailyHadithDataKey),
+           let savedHadith = try? JSONDecoder().decode(Hadith.self, from: data) {
+            dailyHadith = savedHadith
         }
     }
     
     private func updateDailyHadithIfNeeded(from items: [Hadith]) {
         let defaults = UserDefaults.standard
-        guard defaults.string(forKey: dailyHadithDateKey) != todayString,
-              let picked = items.randomElement()?.text,
-              !picked.isEmpty else {
+        guard defaults.string(forKey: dailyHadithDateKey) != todayString || dailyHadith == nil,
+              let picked = items.randomElement(),
+              !picked.text.isEmpty,
+              let encoded = try? JSONEncoder().encode(picked) else {
             return
         }
         
-        featuredHadithText = picked
+        dailyHadith = picked
         defaults.set(todayString, forKey: dailyHadithDateKey)
-        defaults.set(picked, forKey: dailyHadithTextKey)
-    }
+        defaults.set(encoded, forKey: dailyHadithDataKey)
+}
     
     func refreshHadith() async {
         errorMessage = nil

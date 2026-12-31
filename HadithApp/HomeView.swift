@@ -10,6 +10,7 @@ import SwiftUI
 struct HomeView: View {
     @StateObject private var viewModel = HomeViewModel()
     @State private var showSideMenu: Bool = false
+    @State private var showDailyHadithDetails: Bool = false
     
     var body: some View {
         NavigationStack {
@@ -18,7 +19,12 @@ struct HomeView: View {
                     if viewModel.shouldShowFeaturedCard {
                         FeaturedHadithCard(
                             text: viewModel.featuredHadithText,
-                            onClose: viewModel.dismissFeaturedCard
+                            onClose: viewModel.dismissFeaturedCard,
+                            onMoreDetails: {
+                                if viewModel.dailyHadith != nil {
+                                    showDailyHadithDetails = true
+                                }
+                            }
                         )
                         .listRowSeparator(.hidden)
                         .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 8, trailing: 16))
@@ -66,8 +72,16 @@ struct HomeView: View {
                 .refreshable {
                     await viewModel.refreshHadith()
                 }
+                
                 .searchable(text: $viewModel.searchText, prompt: "Search hadiths")
                 .navigationBarTitleDisplayMode(.inline)
+                
+                .navigationDestination(isPresented: $showDailyHadithDetails) {
+                    if let daily = viewModel.dailyHadith {
+                        HadithDetailsView(hadith: HadithDetailsFoundation(from: daily))
+                    }
+                }
+                
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Button {
