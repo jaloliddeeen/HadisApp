@@ -25,42 +25,41 @@ struct HomeView: View {
                         .transition(.opacity.combined(with: .scale))
                     }
                     
-                    Section {
-                        if viewModel.isLoading {
-                            ProgressView("Loading...")
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 40)
-                                .listRowSeparator(.hidden)
-                        } else if let error = viewModel.errorMessage {
-                            ContentUnavailableView {
-                                Label("Error", systemImage: "exclamationmark.triangle")
-                            } description: {
-                                Text(error)
-                            } actions: {
-                                Button("Try again") {
-                                    Task { await viewModel.loadHadis() }
-                                }
-                                .buttonStyle(.borderedProminent)
-                            }
+                    Text("Hadiths")
+                        .font(.title.bold())
+                        .foregroundStyle(.primary)
+                        .listRowSeparator(.hidden)
+                        .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 4, trailing: 16))
+                    
+                    if viewModel.isLoading {
+                        ProgressView("Loading...")
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 40)
                             .listRowSeparator(.hidden)
-                        } else if viewModel.filteredHadis.isEmpty {
-                            ContentUnavailableView.search(text: viewModel.searchText)
-                                .listRowSeparator(.hidden)
-                        } else {
-                            ForEach(Array(viewModel.filteredHadis.enumerated()), id: \.element.id) { index, item in
-                                NavigationLink(destination: HadithDetailsView(hadis: HadithDetailsFoundation(from: item))) {
-                                    HadithRowView(index: index + 1, hadith: item)
-                                }
-                                .task {
-                                    await viewModel.loadMoreIfNeeded(currentItem: item)
-                                }
+                    } else if let error = viewModel.errorMessage {
+                        ContentUnavailableView {
+                            Label("Error", systemImage: "exclamationmark.triangle")
+                        } description: {
+                            Text(error)
+                        } actions: {
+                            Button("Try again") {
+                                Task { await viewModel.loadHadis() }
+                            }
+                            .buttonStyle(.borderedProminent)
+                        }
+                        .listRowSeparator(.hidden)
+                    } else if viewModel.filteredHadis.isEmpty {
+                        ContentUnavailableView.search(text: viewModel.searchText)
+                            .listRowSeparator(.hidden)
+                    } else {
+                        ForEach(Array(viewModel.filteredHadis.enumerated()), id: \.element.id) { index, item in
+                            NavigationLink(destination: HadithDetailsView(hadis: HadithDetailsFoundation(from: item))) {
+                                HadithRowView(index: index + 1, hadith: item)
+                            }
+                            .task {
+                                await viewModel.loadMoreIfNeeded(currentItem: item)
                             }
                         }
-                    } header: {
-                        Text("Hadislar")
-                            .font(.title2.bold())
-                            .foregroundStyle(.primary)
-                            .textCase(nil)
                     }
                 }
                 .listStyle(.plain)
@@ -85,7 +84,7 @@ struct HomeView: View {
                         Image("logo_small_svg")
                             .resizable()
                             .scaledToFit()
-                            .frame(width: 36, height: 36)
+                            .frame(width: 42, height: 42)
                     }
                     
                     ToolbarItem(placement: .topBarTrailing) {
@@ -101,6 +100,10 @@ struct HomeView: View {
                 SideMenuView(isShowing: $showSideMenu)
             }
         }
+        .refreshable {
+            await viewModel.refreshHadis()
+        }
+        
         .task {
             if viewModel.hadisList.isEmpty {
                 await viewModel.loadHadis()

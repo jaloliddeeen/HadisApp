@@ -56,7 +56,7 @@ struct HadithDetailsView: View {
                     }
                     
                     Text(hadis.text)
-                        .font(.system(size: 16))
+                        .font(.body)
                         .foregroundColor(.primary)
                         .lineSpacing(6)
                     
@@ -143,6 +143,5 @@ struct HadithDetailsView: View {
             narrator: "Imom Buxoriy rivoyati"
         )
     )
-    .preferredColorScheme(.dark)
 }
 

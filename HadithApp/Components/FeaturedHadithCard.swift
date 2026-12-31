@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct FeaturedHadithCard: View {
-    let title: String = "Kun hadisi"
+    let title: String = "Daily hadith"
     let text: String
     var onClose: (() -> Void)? = nil
     var onMoreDetails: (() -> Void)? = nil
@@ -25,7 +25,7 @@ struct FeaturedHadithCard: View {
                 
                 Button(action: { onMoreDetails?() }) {
                     HStack(spacing: 6) {
-                        Text("Batafsil")
+                        Text("Read full")
                         Image(systemName: "arrow.right")
                     }
                     .font(.subheadline.weight(.semibold))
@@ -57,6 +57,6 @@ struct FeaturedHadithCard: View {
 }
 
 #Preview {
-    FeaturedHadithCard(text: "«Amallar har dushanba, payshanba kunlari (Allohga) ko‘rsatiladi...»")
+    FeaturedHadithCard(text: "«Deeds are shown every Monday, Thursday (to Allah). My act is to be shown in my fasting state...»")
         .padding()
 }

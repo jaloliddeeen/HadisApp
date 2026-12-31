@@ -16,9 +16,9 @@ struct HadithRowView: View {
             Text("\(index)")
                 .font(.subheadline.weight(.semibold))
                 .monospacedDigit()
-                .foregroundColor(.green)
+                .foregroundColor(.primary)
                 .frame(width: 32, height: 32)
-                .background(.green.opacity(0.12), in: Circle())
+                .background(.black.opacity(0.08), in: Circle())
             
             VStack(alignment: .leading, spacing: 6) {
                 Text("«\(hadith.text)»")
@@ -27,14 +27,11 @@ struct HadithRowView: View {
                     .foregroundColor(.primary)
                     .lineLimit(2)
                 
-                if !hadith.tags.isEmpty {
-                    HStack(spacing: 8) {
-                        ForEach(hadith.tags, id: \.self) { tag in
-                            Text("#\(tag)")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
+                if let narrator = hadith.narrator, !narrator.isEmpty {
+                    Text(narrator)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
                 }
             }
         }
@@ -49,7 +46,8 @@ struct HadithRowView: View {
             hadith: Hadith(
                 id: 1,
                 text: "Yo‘llarda o‘tirishdan saqlaninglar!",
-                tags: ["sahih", "imom_buxoriy"]
+                tags: ["sahih", "imom_buxoriy"],
+                narrator: "Imom Buxoriy rivoyati"
             )
         )
     }

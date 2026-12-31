@@ -12,7 +12,6 @@ struct Hadith: Identifiable, Codable {
     let text: String
     let tags: [String]
     var isFeatured: Bool = false
-    
     var title: String? = nil
     var arabicText: String? = nil
     var narrator: String? = nil
