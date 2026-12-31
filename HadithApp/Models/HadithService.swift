@@ -14,9 +14,9 @@ enum NetworkError: LocalizedError {
     
     var errorDescription: String? {
         switch self {
-        case .invalidURL: return "Noto‘g‘ri URL manzil."
-        case .invalidResponse: return "Serverdan javob olishda xatolik."
-        case .decodingError: return "Ma’lumotlarni o‘qishda xatolik."
+        case .invalidURL: return "Wrong URL address"
+        case .invalidResponse: return "Error while taking information from API"
+        case .decodingError: return "Error on reading the message"
         }
     }
 }
@@ -65,8 +65,15 @@ final class HadithService {
         
         let (data, response) = try await URLSession.shared.data(from: url)
         
-        guard let httpResponse = response as? HTTPURLResponse,
-              (200...299).contains(httpResponse.statusCode) else {
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw NetworkError.invalidResponse
+        }
+        
+        if httpResponse.statusCode == 404 {
+            return ([], 1)
+        }
+        
+        guard (200...299).contains(httpResponse.statusCode) else {
             throw NetworkError.invalidResponse
         }
         
