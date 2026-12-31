@@ -7,11 +7,11 @@
 
 import SwiftUI
 
-struct HadisDetailsView: View {
+struct HadithDetailsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var isBookMarked: Bool = false
     
-    let hadis: HadisDetailsFoundation
+    let hadis: HadithDetailsFoundation
     
     let relatedHadis: [Hadith] = [
         Hadith(
@@ -69,7 +69,7 @@ struct HadisDetailsView: View {
                     Divider()
                         .padding(.vertical, 8)
                     
-                    similarHadisSection
+//                    similarHadithSection
                 }
                 .padding(.horizontal)
                 .padding(.vertical, 24)
@@ -114,28 +114,28 @@ struct HadisDetailsView: View {
         }
     }
     
-    private var similarHadisSection: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("O'xshash hadislar")
-                .font(.system(size: 20, weight: .bold))
-            
-            LazyVStack(alignment: .leading, spacing: 12) {
-                ForEach(relatedHadis) { item in
-                    HadisRowView(index: item.id, hadis: item)
-                    
-                    if item.id != relatedHadis.last?.id {
-                        Divider()
-                            .padding(.leading, 46)
-                    }
-                }
-            }
-        }
-    }
+//    private var similarHadithSection: some View {
+//        VStack(alignment: .leading, spacing: 14) {
+//            Text("O'xshash hadislar")
+//                .font(.system(size: 20, weight: .bold))
+//            
+//            LazyVStack(alignment: .leading, spacing: 12) {
+//                ForEach(relatedHadith) { item in
+//                    HadithRowView(index: item.id, hadith: item)
+//                    
+//                    if item.id != relatedHadith.last?.id {
+//                        Divider()
+//                            .padding(.leading, 46)
+//                    }
+//                }
+//            }
+//        }
+//    }
 }
 
 #Preview {
-    HadisDetailsView(
-        hadis: HadisDetailsFoundation(
+    HadithDetailsView(
+        hadis: HadithDetailsFoundation(
             id: 1,
             title: "Yo'lning haqqi",
             arabicText: "عَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ رَضِيَ اللَّهُ عَنْهُ، عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: «إِيَّاكُمْ وَالْجُلُوسَ عَلَى الطُُّرُقَاتِ». فَقَالُوا: مَا لَنَا بُدٌّ، إِنَّمَا هِيَ مَجَالِسُنَا نَتَحَدَّثُ فِيهَا. قَالَ: «فَإِذَا أَبَيْتُمْ إِلاَّ الْمَجَالِسَ فَأَعْطُوا الطَّرِيقَ حَقَّهَا»، قَالُوا: وَمَا حَقُّ الطَّرِيقِ؟ قَالَ: «غَضُّ الْبَصَرِ، وَكَفُّ الأَذَى، وَرَدُّ السَّلاَمِ، وَالأَمْرُ بِالْمَعْرُوفِ، وَنَهْيٌ عَنِ الْمُنْكَرِ»",

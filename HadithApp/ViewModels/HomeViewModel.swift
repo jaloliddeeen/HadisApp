@@ -16,13 +16,13 @@ final class HomeViewModel: ObservableObject {
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?
     
-    private let service: HadisService
+    private let service: HadithService
     private var currentPage = 1
     private var lastPage = 1
     
     let featuredHadisText: String = "«Amallar har dushanba, payshanba kunlari (Allohga) ko‘rsatiladi. Mening amalim ro‘zador bo‘lgan holimda ko‘rsatilishini...»"
     
-    init(service: HadisService = HadisService()) {
+    init(service: HadithService = HadithService()) {
         self.service = service
     }
     

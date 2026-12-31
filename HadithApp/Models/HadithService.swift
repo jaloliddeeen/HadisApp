@@ -21,7 +21,7 @@ enum NetworkError: LocalizedError {
     }
 }
 
-final class HadisService {
+final class HadithService {
     private let baseURL = "https://hadithapi.com/api/hadiths"
     
     private var apiKey: String {

@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct HadisDetailsFoundation: Identifiable {
+struct HadithDetailsFoundation: Identifiable {
     let id: Int
     let title: String?
     let arabicText: String?

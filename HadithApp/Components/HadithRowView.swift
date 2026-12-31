@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct HadisRowView: View {
+struct HadithRowView: View {
     let index: Int
     let hadis: Hadith
     
@@ -43,7 +43,7 @@ struct HadisRowView: View {
 }
 
 #Preview {
-    HadisRowView(
+    HadithRowView(
         index: 1,
         hadis: Hadith(
             id: 1,

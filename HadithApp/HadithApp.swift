@@ -8,7 +8,7 @@
 import SwiftUI
 
 @main
-struct HadisAppApp: App {
+struct HadithApp: App {
     @AppStorage("isDarkMode") private var isDarkMode: Bool = false
     
     var body: some Scene {

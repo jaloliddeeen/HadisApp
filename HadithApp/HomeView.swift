@@ -28,7 +28,7 @@ struct HomeView: View {
                             searchBar
                             
                             if viewModel.shouldShowFeaturedCard {
-                                FeaturedHadisCard(
+                                FeaturedHadithCard(
                                     text: viewModel.featuredHadisText,
                                     onClose: viewModel.dismissFeaturedCard
                                 )
@@ -157,8 +157,8 @@ struct HomeView: View {
     private var hadisListView: some View {
         LazyVStack(alignment: .leading, spacing: 10) {
             ForEach(Array(viewModel.filteredHadis.enumerated()), id: \.element.id) { index, item in
-                NavigationLink(destination: HadisDetailsView(hadis: HadisDetailsFoundation(from: item))) {
-                    HadisRowView(index: index + 1, hadis: item)
+                NavigationLink(destination: HadithDetailsView(hadis: HadithDetailsFoundation(from: item))) {
+                    HadithRowView(index: index + 1, hadis: item)
                 }
                 .buttonStyle(PlainButtonStyle())
                 .task {

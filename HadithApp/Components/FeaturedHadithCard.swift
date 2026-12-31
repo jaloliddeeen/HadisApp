@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct FeaturedHadisCard: View {
+struct FeaturedHadithCard: View {
     let title: String = "Kun hadisi"
     let subtitle: String = "Rasululloh sollallohu alayhi va sallam:"
     let text: String
@@ -69,7 +69,7 @@ struct FeaturedHadisCard: View {
 }
 
 #Preview {
-    HadisRowView(
+    HadithRowView(
         index: 1,
         hadis: Hadith(
             id: 1,
