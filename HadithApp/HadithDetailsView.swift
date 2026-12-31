@@ -1,6 +1,6 @@
 //
-//  HadisDetailsView.swift
-//  HadisApp
+//  HadithDetailsView.swift
+//  HadithApp
 //
 //  Created by Jaloliddin Esonboyev on 10/08/2026.
 //
@@ -9,27 +9,11 @@ import SwiftUI
 
 struct HadithDetailsView: View {
     @Environment(\.dismiss) private var dismiss
-    @State private var isBookMarked: Bool = false
+    @StateObject private var viewModel: HadithDetailsViewModel
     
-    let hadis: HadithDetailsFoundation
-    
-    let relatedHadis: [Hadith] = [
-        Hadith(
-            id: 7,
-            text: "Nabiy (sollallohu alayhi va sallam)ning orqa tomonlarida turgan sahobalarini ham...",
-            tags: ["sahih", "imom_buxoriy", "imom_muslim"]
-        ),
-        Hadith(
-            id: 88,
-            text: "Ey Ali, uch narsani ortga surmagin. Namozni vaqti kirganda, janoza hozir...",
-            tags: ["sahih", "imom_ahmad", "imom_termiziy"]
-        ),
-        Hadith(
-            id: 211,
-            text: "Kim tahoratini mukammal qilsa, so‘ngra ikki rakat namozni xushu va xuzu ila o‘qisa...",
-            tags: ["sahih", "imom_ahmad"]
-        )
-    ]
+    init(hadith: HadithDetailsFoundation) {
+        _viewModel = StateObject(wrappedValue: HadithDetailsViewModel(hadith: hadith))
+    }
     
     var body: some View {
         VStack(spacing: 0) {
@@ -40,13 +24,13 @@ struct HadithDetailsView: View {
             
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 20) {
-                    if let title = hadis.title {
+                    if let title = viewModel.hadith.title {
                         Text(title)
                             .font(.system(size: 22, weight: .bold))
                             .foregroundColor(.primary)
                     }
                     
-                    if let arabicText = hadis.arabicText {
+                    if let arabicText = viewModel.hadith.arabicText {
                         Text(arabicText)
                             .font(.system(size: 20, design: .serif))
                             .multilineTextAlignment(.trailing)
@@ -56,14 +40,14 @@ struct HadithDetailsView: View {
                     }
                     
                     VStack(alignment: .leading, spacing: 8) {
-                        if let narrator = hadis.narrator {
+                        if let narrator = viewModel.hadith.narrator {
                             Text(narrator)
                                 .font(.system(size: 14, weight: .medium))
                                 .italic()
                                 .foregroundColor(.secondary)
                         }
                         
-                        Text(hadis.text)
+                        Text(viewModel.hadith.text)
                             .font(.body)
                             .foregroundColor(.primary)
                             .lineSpacing(6)
@@ -93,20 +77,16 @@ struct HadithDetailsView: View {
             Spacer()
             
             HStack(spacing: 20) {
-                Button(action: {
-                    withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) {
-                        isBookMarked.toggle()
-                    }
-                }) {
-                    Image(systemName: isBookMarked ? "bookmark.fill" : "bookmark")
+                Button(action: viewModel.toggleBookmark) {
+                    Image(systemName: viewModel.isBookmarked ? "bookmark.fill" : "bookmark")
                         .font(.system(size: 24, weight: .medium))
-                        .foregroundColor(isBookMarked ? Color(hex: "169C54") : .primary)
+                        .foregroundStyle(viewModel.isBookmarked ? Color(hex: "169C54") : .primary)
                 }
                 
-                Button(action: {}) {
+                ShareLink(item: viewModel.shareText) {
                     Image(systemName: "square.and.arrow.up")
                         .font(.system(size: 24, weight: .medium))
-                        .foregroundColor(.primary)
+                        .foregroundStyle(.primary)
                 }
                 
                 Button(action: {}) {
@@ -139,7 +119,7 @@ struct HadithDetailsView: View {
 
 #Preview {
     HadithDetailsView(
-        hadis: HadithDetailsFoundation(
+        hadith: HadithDetailsFoundation(
             id: 1,
             title: "Yo'lning haqqi",
             arabicText: "عَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ رَضِيَ اللَّهُ عَنْهُ، عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: «إِيَّاكُمْ وَالْجُلُوسَ عَلَى الطُُّرُقَاتِ». فَقَالُوا: مَا لَنَا بُدٌّ، إِنَّمَا هِيَ مَجَالِسُنَا نَتَحَدَّثُ فِيهَا. قَالَ: «فَإِذَا أَبَيْتُمْ إِلاَّ الْمَجَالِسَ فَأَعْطُوا الطَّرِيقَ حَقَّهَا»، قَالُوا: وَمَا حَقُّ الطَّرِيقِ؟ قَالَ: «غَضُّ الْبَصَرِ، وَكَفُّ الأَذَى، وَرَدُّ السَّلاَمِ، وَالأَمْرُ بِالْمَعْرُوفِ، وَنَهْيٌ عَنِ الْمُنْكَرِ»",

@@ -1,6 +1,6 @@
 //
 //  HomeView.swift
-//  HadisApp
+//  HadithApp
 //
 //  Created by Jaloliddin Esonboyev on 09/08/2026.
 //
@@ -17,7 +17,7 @@ struct HomeView: View {
                 List {
                     if viewModel.shouldShowFeaturedCard {
                         FeaturedHadithCard(
-                            text: viewModel.featuredHadisText,
+                            text: viewModel.featuredHadithText,
                             onClose: viewModel.dismissFeaturedCard
                         )
                         .listRowSeparator(.hidden)
@@ -43,17 +43,17 @@ struct HomeView: View {
                             Text(error)
                         } actions: {
                             Button("Try again") {
-                                Task { await viewModel.loadHadis() }
+                                Task { await viewModel.loadHadith() }
                             }
                             .buttonStyle(.borderedProminent)
                         }
                         .listRowSeparator(.hidden)
-                    } else if viewModel.filteredHadis.isEmpty {
+                    } else if viewModel.filteredHadith.isEmpty {
                         ContentUnavailableView.search(text: viewModel.searchText)
                             .listRowSeparator(.hidden)
                     } else {
-                        ForEach(Array(viewModel.filteredHadis.enumerated()), id: \.element.id) { index, item in
-                            NavigationLink(destination: HadithDetailsView(hadis: HadithDetailsFoundation(from: item))) {
+                        ForEach(Array(viewModel.filteredHadith.enumerated()), id: \.element.id) { index, item in
+                            NavigationLink(destination: HadithDetailsView(hadith: HadithDetailsFoundation(from: item))) {
                                 HadithRowView(index: index + 1, hadith: item)
                             }
                             .task {
@@ -64,7 +64,7 @@ struct HomeView: View {
                 }
                 .listStyle(.plain)
                 .refreshable {
-                    await viewModel.refreshHadis()
+                    await viewModel.refreshHadith()
                 }
                 .searchable(text: $viewModel.searchText, prompt: "Search hadiths")
                 .navigationBarTitleDisplayMode(.inline)
@@ -101,8 +101,8 @@ struct HomeView: View {
             }
         }
         .task {
-            if viewModel.hadisList.isEmpty {
-                await viewModel.loadHadis()
+            if viewModel.hadithList.isEmpty {
+                await viewModel.loadHadith()
             }
         }
     }

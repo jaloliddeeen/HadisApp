@@ -1,6 +1,6 @@
 //
-//  FeaturedHadisCard.swift
-//  HadisApp
+//  FeaturedHadithCard.swift
+//  HadithApp
 //
 //  Created by Jaloliddin Esonboyev on 09/08/2026.
 //

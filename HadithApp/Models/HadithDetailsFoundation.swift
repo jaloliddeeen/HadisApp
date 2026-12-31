@@ -1,6 +1,6 @@
 //
-//  HadisDetailsFoundation.swift
-//  HadisApp
+//  HadithDetailsFoundation.swift
+//  HadithApp
 //
 //  Created by Jaloliddin Esonboyev on 10/08/2026.
 //
@@ -28,11 +28,11 @@ struct HadithDetailsFoundation: Identifiable {
         self.narrator = narrator
     }
 
-    init(from hadis: Hadith) {
-        self.id = hadis.id
-        self.text = hadis.text
-        self.title = hadis.title
-        self.arabicText = hadis.arabicText
-        self.narrator = hadis.narrator  
+    init(from hadith: Hadith) {
+        self.id = hadith.id
+        self.text = hadith.text
+        self.title = hadith.title
+        self.arabicText = hadith.arabicText
+        self.narrator = hadith.narrator
     }
 }

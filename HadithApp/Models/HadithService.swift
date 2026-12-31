@@ -1,6 +1,6 @@
 //
-//  HadisService.swift
-//  HadisApp
+//  HadithService.swift
+//  HadithApp
 //
 //  Created by Jaloliddin Esonboyev on 30/12/2026.
 //
@@ -27,9 +27,9 @@ final class HadithService {
     private var apiKey: String {
         guard let url = Bundle.main.url(forResource: "Secrets", withExtension: "plist"),
               let dict = NSDictionary(contentsOf: url) as? [String: Any],
-              let key = dict["HADIS_API_KEY"] as? String,
+              let key = dict["HADITH_API_KEY"] as? String,
               !key.isEmpty else {
-            fatalError("Missing Secrets.plist or HADIS_API_KEY")
+            fatalError("Missing Secrets.plist or HADITH_API_KEY")
         }
         return key
     }
@@ -72,7 +72,7 @@ final class HadithService {
         
         do {
             let decoded = try JSONDecoder().decode(HadithAPIResponse.self, from: data)
-            let items = decoded.hadiths.data.map { $0.toHadis() }
+            let items = decoded.hadiths.data.map { $0.toHadith() }
             return (items, decoded.hadiths.lastPage)
         } catch {
             throw NetworkError.decodingError

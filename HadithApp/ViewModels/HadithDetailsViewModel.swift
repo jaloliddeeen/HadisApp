@@ -11,27 +11,26 @@ import Combine
 
 @MainActor
 final class HadithDetailsViewModel: ObservableObject {
-    let hadis: HadithDetailsFoundation
+    let hadith: HadithDetailsFoundation
     @Published var isBookmarked: Bool = false
     
-    // Upd: Persist bookmarked hadith IDs in UserDefaults
     private let bookmarksKey = "bookmarked_hadith_ids"
     
-    init(hadis: HadithDetailsFoundation) {
-        self.hadis = hadis
-        self.isBookmarked = Self.loadBookmarkedIDs().contains(hadis.id)
+    init(hadith: HadithDetailsFoundation) {
+        self.hadith = hadith
+        self.isBookmarked = Self.loadBookmarkedIDs().contains(hadith.id)
     }
     
     var shareText: String {
         var parts: [String] = []
-        if let title = hadis.title, !title.isEmpty {
+        if let title = hadith.title, !title.isEmpty {
             parts.append(title)
         }
-        if let arabic = hadis.arabicText, !arabic.isEmpty {
+        if let arabic = hadith.arabicText, !arabic.isEmpty {
             parts.append(arabic)
         }
-        parts.append(hadis.text)
-        if let narrator = hadis.narrator, !narrator.isEmpty {
+        parts.append(hadith.text)
+        if let narrator = hadith.narrator, !narrator.isEmpty {
             parts.append("— \(narrator)")
         }
         return parts.joined(separator: "\n\n")
@@ -40,9 +39,9 @@ final class HadithDetailsViewModel: ObservableObject {
     func toggleBookmark() {
         var ids = Self.loadBookmarkedIDs()
         if isBookmarked {
-            ids.remove(hadis.id)
+            ids.remove(hadith.id)
         } else {
-            ids.insert(hadis.id)
+            ids.insert(hadith.id)
         }
         UserDefaults.standard.set(Array(ids), forKey: bookmarksKey)
         

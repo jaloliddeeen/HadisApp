@@ -1,6 +1,6 @@
 //
 //  AppTheme.swift
-//  HadisApp
+//  HadithApp
 //
 //  Created by Jaloliddin Esonboyev on 10/08/2026.
 //

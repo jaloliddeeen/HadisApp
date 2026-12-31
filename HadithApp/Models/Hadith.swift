@@ -1,6 +1,6 @@
 //
-//  Hadis.swift
-//  HadisApp
+//  Hadith.swift
+//  HadithApp
 //
 //  Created by Jaloliddin Esonboyev on 09/08/2026.
 //
@@ -49,7 +49,7 @@ struct HadithDTO: Codable {
     let bookSlug: String?
     let status: String?
     
-    func toHadis() -> Hadith {
+    func toHadith() -> Hadith {
         var tags: [String] = []
         if let status = status, !status.isEmpty {
             tags.append(status.lowercased())

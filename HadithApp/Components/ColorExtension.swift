@@ -1,6 +1,6 @@
 //
 //  ColorExtension.swift
-//  HadisApp
+//  HadithApp
 //
 //  Created by Jaloliddin Esonboyev on 09/08/2026.
 //

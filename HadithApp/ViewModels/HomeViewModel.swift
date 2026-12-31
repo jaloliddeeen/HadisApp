@@ -1,6 +1,6 @@
 //
 //  HomeViewModel.swift
-//  HadisApp
+//  HadithApp
 //
 //  Created by Jaloliddin Esonboyev on 29/12/2026.
 //
@@ -12,7 +12,7 @@ import Combine
 final class HomeViewModel: ObservableObject {
     @Published var searchText: String = ""
     @Published var showFeaturedCard: Bool = true
-    @Published private(set) var hadisList: [Hadith] = []
+    @Published private(set) var hadithList: [Hadith] = []
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?
     
@@ -20,7 +20,7 @@ final class HomeViewModel: ObservableObject {
     private var currentPage = 1
     private var lastPage = 1
     
-    @Published private(set) var featuredHadisText: String = "«Amallar har dushanba, payshanba kunlari (Allohga) ko‘rsatiladi. Mening amalim ro‘zador bo‘lgan holimda ko‘rsatilishini...»"
+    @Published private(set) var featuredHadithText: String = "«Amallar har dushanba, payshanba kunlari (Allohga) ko‘rsatiladi. Mening amalim ro‘zador bo‘lgan holimda ko‘rsatilishini...»"
     
     private let dismissedDateKey = "featured_card_dismissed_date"
     private let dailyHadithDateKey = "daily_hadith_date"
@@ -37,11 +37,11 @@ final class HomeViewModel: ObservableObject {
         return formatter.string(from: Date())
     }
     
-    var filteredHadis: [Hadith] {
+    var filteredHadith: [Hadith] {
         guard !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            return hadisList
+            return hadithList
         }
-        return hadisList.filter {
+        return hadithList.filter {
             $0.text.localizedCaseInsensitiveContains(searchText)
         }
     }
@@ -50,14 +50,14 @@ final class HomeViewModel: ObservableObject {
         showFeaturedCard && searchText.isEmpty
     }
     
-    func loadHadis() async {
+    func loadHadith() async {
         isLoading = true
         errorMessage = nil
         currentPage = 1
         
         do {
             let result = try await service.fetchHadiths(page: currentPage)
-            hadisList = result.items
+            hadithList = result.items
             lastPage = result.lastPage
             updateDailyHadithIfNeeded(from: result.items)
         } catch {
@@ -85,7 +85,7 @@ final class HomeViewModel: ObservableObject {
         
         if defaults.string(forKey: dailyHadithDateKey) == todayString,
            let savedText = defaults.string(forKey: dailyHadithTextKey) {
-            featuredHadisText = savedText
+            featuredHadithText = savedText
         }
     }
     
@@ -97,18 +97,18 @@ final class HomeViewModel: ObservableObject {
             return
         }
         
-        featuredHadisText = picked
+        featuredHadithText = picked
         defaults.set(todayString, forKey: dailyHadithDateKey)
         defaults.set(picked, forKey: dailyHadithTextKey)
     }
     
-    func refreshHadis() async {
+    func refreshHadith() async {
         errorMessage = nil
         let randomPage = Int.random(in: 1...max(lastPage, 1))
         
         do {
             let result = try await service.fetchHadiths(page: randomPage)
-            hadisList = result.items.shuffled()
+            hadithList = result.items.shuffled()
             currentPage = randomPage
             lastPage = result.lastPage
         } catch {
@@ -124,7 +124,7 @@ final class HomeViewModel: ObservableObject {
     func loadMoreIfNeeded(currentItem item: Hadith) async {
         guard !isLoadingMore,
               currentPage < lastPage,
-              item.id == hadisList.last?.id else {
+              item.id == hadithList.last?.id else {
             return
         }
         
@@ -133,7 +133,7 @@ final class HomeViewModel: ObservableObject {
         
         do {
             let result = try await service.fetchHadiths(page: nextPage)
-            hadisList.append(contentsOf: result.items)
+            hadithList.append(contentsOf: result.items)
             currentPage = nextPage
             lastPage = result.lastPage
         } catch {
@@ -145,8 +145,8 @@ final class HomeViewModel: ObservableObject {
     
     ///
     
-//    private func loadSampleHadis() {
-//        hadisList = [
+//    private func loadSampleHadith() {
+//        hadithList = [
 //            Hadith(id: 1,
 //                  text: "Abu Sa‘id Xudriy roziyallohu anhudan rivoyat qilinadi: «Nabiy sollallohu alayhi vasallam: «Yo‘llarda o‘tirishdan saqlaninglar!» dedilar. Shunda: «Boshqa ilojimiz yo‘q, chunki bu gaplashib o‘tiradigan joylarimizdir», deyishdi. U zot: «Agar o‘tirishdan boshqaga ko‘nmasangiz, u holda yo‘lning haqqini beringlar», dedilar. Ular: «Yo‘lning haqqi nima?» deyishdi. U zot: «Ko‘zni tiyish, ozor yetkazishdan tiyilish, salomga alik olish, ma’rufga buyurish va munkardan qaytarish», dedilar».",
 //                  tags: ["sahih", "imom_buxoriy"],
